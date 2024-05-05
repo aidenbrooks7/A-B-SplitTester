@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 from ab_split_tester.simulate import Arm, run
 from ab_split_tester.metrics import Summary, z_score
+from ab_split_tester.report import Row, format_table
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -21,12 +22,13 @@ def main(argv: list[str] | None = None) -> int:
     b = Summary(b_imp, b_conv)
 
     z = z_score(a, b)
-    print(f"{a_name}: {a_conv}/{a_imp} = {a.ctr:.4f}")
-    print(f"{b_name}: {b_conv}/{b_imp} = {b.ctr:.4f}")
-    print(f"z = {z:.3f}")
+    print(format_table([
+        Row(a_name, a_imp, a_conv, a.ctr),
+        Row(b_name, b_imp, b_conv, b.ctr),
+    ]))
+    print(f"\nZ-score: {z:.3f}")
     return 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
